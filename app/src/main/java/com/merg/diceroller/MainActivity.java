@@ -47,10 +47,13 @@ public class MainActivity extends AppCompatActivity {
 
     private void bindViews() {
         FrameLayout stage = findViewById(R.id.diceStage);
+        MainUiState initialState = viewModel.state().getValue();
+        DiceMode initialMode = initialState == null ? DiceMode.SINGLE : initialState.diceMode;
         diceView = new DiceGLSurfaceView(this);
-        stage.addView(diceView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         diceView.setDiceTheme(DiceTheme.all()[0]);
-        diceView.setDiceMode(DiceMode.SINGLE);
+        diceView.setDiceMode(initialMode, false);
+        displayedMode = initialMode;
+        stage.addView(diceView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         rollButton = findViewById(R.id.rollButton);
         singleModeButton = findViewById(R.id.singleModeButton);
         doubleModeButton = findViewById(R.id.doubleModeButton);

@@ -36,6 +36,11 @@ public final class DiceRenderer implements GLSurfaceView.Renderer {
     private DiceMode transitionFromMode = DiceMode.SINGLE;
     private DiceMode transitionToMode = DiceMode.SINGLE;
     private long modeTransitionStartMs;
+    private float surfaceAspect = 1f;
+    private float layoutMix;
+    private float firstLayoutX;
+    private float secondLayoutX;
+    private float diceLayoutScale = 1f;
     private boolean finishSent;
     private final float[] projection = new float[16];
     private final float[] view = new float[16];
@@ -65,7 +70,19 @@ public final class DiceRenderer implements GLSurfaceView.Renderer {
     }
 
     public void setMode(DiceMode mode) {
-        if (mode == null || rolling.get() || mode == this.mode) return;
+        setMode(mode, true);
+    }
+
+    public void setMode(DiceMode mode, boolean animate) {
+        if (mode == null || rolling.get()) return;
+        if (!animate) {
+            this.mode = mode;
+            transitionFromMode = mode;
+            transitionToMode = mode;
+            applyDiceLayoutForMode();
+            return;
+        }
+        if (mode == this.mode) return;
         transitionFromMode = this.mode;
         transitionToMode = mode;
         modeTransitionStartMs = System.currentTimeMillis();
@@ -126,8 +143,10 @@ public final class DiceRenderer implements GLSurfaceView.Renderer {
         int safeHeight = Math.max(1, height);
         GLES20.glViewport(0, 0, safeWidth, safeHeight);
         float aspect = safeWidth / (float) safeHeight;
+        surfaceAspect = aspect;
         Matrix.perspectiveM(projection, 0, 30f, aspect, 1f, 24f);
         Matrix.setLookAtM(view, 0, 2.5f, 5.1f, 4.6f, 0f, 0f, 0f, 0f, 1f, 0f);
+        applyDiceLayoutForMode();
     }
 
     @Override public void onDrawFrame(GL10 gl) {
@@ -135,6 +154,7 @@ public final class DiceRenderer implements GLSurfaceView.Renderer {
         applyClearColor();
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT | GLES20.GL_DEPTH_BUFFER_BIT);
         updateAnimation();
+        applyDiceLayoutForMode();
         drawShadow();
         drawDie();
     }
@@ -154,13 +174,9 @@ public final class DiceRenderer implements GLSurfaceView.Renderer {
     }
 
     private void drawDie() {
-        float mix = modeMix();
-        if (mode == DiceMode.DOUBLE || mix > 0f) {
-            float firstX = lerp(0f, -1.18f, mix);
-            float secondX = lerp(0f, 1.18f, mix);
-            float scale = lerp(1f, 0.64f, mix);
-            drawDie(firstDie, firstX, 0f, scale, 1f);
-            drawDie(secondDie, secondX, 0.02f, scale * mix, mix);
+        if (mode == DiceMode.DOUBLE || layoutMix > 0f) {
+            drawDie(firstDie, firstLayoutX, 0f, diceLayoutScale, 1f);
+            drawDie(secondDie, secondLayoutX, 0.02f, diceLayoutScale * layoutMix, layoutMix);
         } else {
             drawDie(firstDie, 0f, 0f, 1f, 1f);
         }
@@ -194,13 +210,9 @@ public final class DiceRenderer implements GLSurfaceView.Renderer {
     }
 
     private void drawShadow() {
-        float mix = modeMix();
-        if (mode == DiceMode.DOUBLE || mix > 0f) {
-            float firstX = lerp(0f, -1.18f, mix);
-            float secondX = lerp(0f, 1.18f, mix);
-            float scale = lerp(1f, 0.64f, mix);
-            drawShadow(firstDie, firstX, scale, 0.20f);
-            drawShadow(secondDie, secondX, scale * mix, 0.20f * mix);
+        if (mode == DiceMode.DOUBLE || layoutMix > 0f) {
+            drawShadow(firstDie, firstLayoutX, diceLayoutScale, 0.20f);
+            drawShadow(secondDie, secondLayoutX, diceLayoutScale * layoutMix, 0.20f * layoutMix);
         } else {
             drawShadow(firstDie, 0f, 1f, 0.20f);
         }
@@ -285,6 +297,14 @@ public final class DiceRenderer implements GLSurfaceView.Renderer {
         float eased = easeOutCubic(t);
         if (t >= 1f) transitionFromMode = transitionToMode;
         return transitionToMode == DiceMode.DOUBLE ? eased : 1f - eased;
+    }
+
+    private void applyDiceLayoutForMode() {
+        layoutMix = modeMix();
+        float doubleOffset = Math.min(1.18f, Math.max(1.06f, 1.18f * surfaceAspect / 0.72f));
+        firstLayoutX = lerp(0f, -doubleOffset, layoutMix);
+        secondLayoutX = lerp(0f, doubleOffset, layoutMix);
+        diceLayoutScale = lerp(1f, 0.64f, layoutMix);
     }
 
     private static final class DieState {

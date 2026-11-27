@@ -30,6 +30,7 @@ public final class DiceGLSurfaceView extends TextureView implements TextureView.
     private boolean glReady;
     private int surfaceWidth = 1;
     private int surfaceHeight = 1;
+    private volatile DiceMode requestedMode = DiceMode.SINGLE;
 
     private final Runnable renderLoop = new Runnable() {
         @Override public void run() {
@@ -67,8 +68,14 @@ public final class DiceGLSurfaceView extends TextureView implements TextureView.
     }
 
     public void setDiceMode(DiceMode mode) {
+        setDiceMode(mode, true);
+    }
+
+    public void setDiceMode(DiceMode mode, boolean animate) {
+        if (mode == null) return;
+        requestedMode = mode;
         queueEvent(() -> {
-            renderer.setMode(mode);
+            renderer.setMode(mode, animate && glReady);
             glHandler.removeCallbacks(renderLoop);
             glHandler.post(renderLoop);
         });
@@ -173,6 +180,7 @@ public final class DiceGLSurfaceView extends TextureView implements TextureView.
         glReady = true;
         renderer.onSurfaceCreated(null, null);
         renderer.onSurfaceChanged(null, width, height);
+        renderer.setMode(requestedMode, false);
         drawFrame();
     }
 
