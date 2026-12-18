@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Zar At</string>
+    <string name="developer_credit">Sviluppata da Mergun</string>
+    <string name="app_subtitle">Un’esperienza realistica con dadi 3D</string>
+    <string name="roll_dice">Lancia i dadi</string>
+    <string name="single_dice">Un dado</string>
+    <string name="double_dice">Due dadi</string>
+    <string name="single_mode_accessibility">Modalità un dado</string>
+    <string name="double_mode_accessibility">Modalità due dadi</string>
+    <string name="result">Risultato</string>
+    <string name="result_placeholder">Risultato: -</string>
+    <string name="result_value">Risultato %1$d</string>
+    <string name="double_result_value">%1$d + %2$d\nTotale %3$d</string>
+    <string name="total">Totale</string>
+    <string name="total_placeholder">Totale: -</string>
+    <string name="history">Cronologia</string>
+    <string name="settings">Impostazioni</string>
+    <string name="recent_rolls">Lanci recenti</string>
+    <string name="no_rolls_yet">Nessun lancio</string>
+    <string name="clear_history">Cancella cronologia</string>
+    <string name="clear_history_confirm">Cancellare tutta la cronologia salvata?</string>
+    <string name="cancel">Annulla</string>
+    <string name="confirm">Conferma</string>
+    <string name="clear">Cancella</string>
+    <string name="sound">Suono</string>
+    <string name="vibration">Vibrazione</string>
+    <string name="shake_to_roll">Scuoti per lanciare</string>
+    <string name="dice_theme">Stile dei dadi</string>
+    <string name="app_theme">Tema dell’app</string>
+    <string name="animation_speed">Velocità animazione</string>
+    <string name="about_app">Informazioni</string>
+    <string name="about_message">Zar At è un’app di dadi 3D offline. Salva solo le impostazioni e i lanci recenti su questo dispositivo.</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="speed_normal">Normale</string>
+    <string name="speed_fast">Veloce</string>
+    <string name="dice_theme_classic">Classico</string>
+    <string name="dice_theme_night">Notte</string>
+    <string name="dice_theme_red">Rosso</string>
+    <string name="dice_theme_navy_gold">Blu navy e oro</string>
+    <string name="first_use_hint">Tocca Lancia i dadi o attiva lo scuotimento nelle Impostazioni.</string>
+    <string name="dice_area">Area dadi 3D</string>
+    <string name="roll_accessibility_single">Risultato del dado: %1$d</string>
+    <string name="roll_accessibility_double">Dadi %1$d e %2$d, totale %3$d</string>
+    <string name="rolling">Lancio…</string>
+    <string name="single_roll_format">Dado: %1$d</string>
+    <string name="double_roll_format">Dadi: %1$d + %2$d = %3$d</string>
+    <string name="history_title">Cronologia dei lanci</string>
+    <string name="settings_title">Impostazioni</string>
+    <string name="language">Lingua</string>
+    <string name="language_system">Predefinita di sistema</string>
+    <string name="language_turkish">Türkçe</string><string name="language_english">English</string><string name="language_german">Deutsch</string><string name="language_french">Français</string><string name="language_spanish">Español</string><string name="language_italian">Italiano</string><string name="language_portuguese">Português</string><string name="language_arabic">العربية</string>
+    <string name="back">Indietro</string>
+</resources>

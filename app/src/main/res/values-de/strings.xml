@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Zar At</string>
+    <string name="developer_credit">Entwickelt von Mergun</string>
+    <string name="app_subtitle">Realistisches 3D-Würfelerlebnis</string>
+    <string name="roll_dice">Würfeln</string>
+    <string name="single_dice">Ein Würfel</string>
+    <string name="double_dice">Zwei Würfel</string>
+    <string name="single_mode_accessibility">Modus mit einem Würfel</string>
+    <string name="double_mode_accessibility">Modus mit zwei Würfeln</string>
+    <string name="result">Ergebnis</string>
+    <string name="result_placeholder">Ergebnis: -</string>
+    <string name="result_value">Ergebnis %1$d</string>
+    <string name="double_result_value">%1$d + %2$d\nSumme %3$d</string>
+    <string name="total">Summe</string>
+    <string name="total_placeholder">Summe: -</string>
+    <string name="history">Verlauf</string>
+    <string name="settings">Einstellungen</string>
+    <string name="recent_rolls">Letzte Würfe</string>
+    <string name="no_rolls_yet">Noch keine Würfe</string>
+    <string name="clear_history">Verlauf löschen</string>
+    <string name="clear_history_confirm">Gespeicherten Würfelverlauf vollständig löschen?</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="confirm">Bestätigen</string>
+    <string name="clear">Löschen</string>
+    <string name="sound">Ton</string>
+    <string name="vibration">Vibration</string>
+    <string name="shake_to_roll">Zum Würfeln schütteln</string>
+    <string name="dice_theme">Würfeldesign</string>
+    <string name="app_theme">App-Design</string>
+    <string name="animation_speed">Animationsgeschwindigkeit</string>
+    <string name="about_app">Über die App</string>
+    <string name="about_message">Zar At ist eine offline nutzbare 3D-Würfel-App. Einstellungen und letzte Würfe werden nur auf diesem Gerät gespeichert.</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_fast">Schnell</string>
+    <string name="dice_theme_classic">Klassisch</string>
+    <string name="dice_theme_night">Nacht</string>
+    <string name="dice_theme_red">Rot</string>
+    <string name="dice_theme_navy_gold">Marineblau-Gold</string>
+    <string name="first_use_hint">Tippe auf Würfeln oder aktiviere Schütteln in den Einstellungen.</string>
+    <string name="dice_area">3D-Würfelbereich</string>
+    <string name="roll_accessibility_single">Würfelergebnis %1$d</string>
+    <string name="roll_accessibility_double">Würfel %1$d und %2$d, Summe %3$d</string>
+    <string name="rolling">Würfelt…</string>
+    <string name="single_roll_format">Würfel: %1$d</string>
+    <string name="double_roll_format">Würfel: %1$d + %2$d = %3$d</string>
+    <string name="history_title">Würfelverlauf</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemstandard</string>
+    <string name="language_turkish">Türkçe</string><string name="language_english">English</string><string name="language_german">Deutsch</string><string name="language_french">Français</string><string name="language_spanish">Español</string><string name="language_italian">Italiano</string><string name="language_portuguese">Português</string><string name="language_arabic">العربية</string>
+    <string name="back">Zurück</string>
+</resources>

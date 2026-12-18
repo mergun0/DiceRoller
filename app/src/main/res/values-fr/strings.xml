@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Zar At</string>
+    <string name="developer_credit">Développé par Mergun</string>
+    <string name="app_subtitle">Une expérience de dés 3D réaliste</string>
+    <string name="roll_dice">Lancer les dés</string>
+    <string name="single_dice">Un dé</string>
+    <string name="double_dice">Deux dés</string>
+    <string name="single_mode_accessibility">Mode un dé</string>
+    <string name="double_mode_accessibility">Mode deux dés</string>
+    <string name="result">Résultat</string>
+    <string name="result_placeholder">Résultat : -</string>
+    <string name="result_value">Résultat %1$d</string>
+    <string name="double_result_value">%1$d + %2$d\nTotal %3$d</string>
+    <string name="total">Total</string>
+    <string name="total_placeholder">Total : -</string>
+    <string name="history">Historique</string>
+    <string name="settings">Paramètres</string>
+    <string name="recent_rolls">Lancers récents</string>
+    <string name="no_rolls_yet">Aucun lancer pour le moment</string>
+    <string name="clear_history">Effacer l’historique</string>
+    <string name="clear_history_confirm">Effacer tout l’historique enregistré ?</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm">Confirmer</string>
+    <string name="clear">Effacer</string>
+    <string name="sound">Son</string>
+    <string name="vibration">Vibration</string>
+    <string name="shake_to_roll">Secouer pour lancer</string>
+    <string name="dice_theme">Style des dés</string>
+    <string name="app_theme">Thème de l’application</string>
+    <string name="animation_speed">Vitesse de l’animation</string>
+    <string name="about_app">À propos</string>
+    <string name="about_message">Zar At est une application de dés 3D hors ligne. Elle conserve uniquement les paramètres et les lancers récents sur cet appareil.</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="speed_normal">Normale</string>
+    <string name="speed_fast">Rapide</string>
+    <string name="dice_theme_classic">Classique</string>
+    <string name="dice_theme_night">Nuit</string>
+    <string name="dice_theme_red">Rouge</string>
+    <string name="dice_theme_navy_gold">Bleu marine et or</string>
+    <string name="first_use_hint">Touchez Lancer les dés ou activez le geste dans les paramètres.</string>
+    <string name="dice_area">Zone de dés 3D</string>
+    <string name="roll_accessibility_single">Résultat du dé : %1$d</string>
+    <string name="roll_accessibility_double">Dés %1$d et %2$d, total %3$d</string>
+    <string name="rolling">Lancement…</string>
+    <string name="single_roll_format">Dé : %1$d</string>
+    <string name="double_roll_format">Dés : %1$d + %2$d = %3$d</string>
+    <string name="history_title">Historique des lancers</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="language">Langue</string>
+    <string name="language_system">Langue du système</string>
+    <string name="language_turkish">Türkçe</string><string name="language_english">English</string><string name="language_german">Deutsch</string><string name="language_french">Français</string><string name="language_spanish">Español</string><string name="language_italian">Italiano</string><string name="language_portuguese">Português</string><string name="language_arabic">العربية</string>
+    <string name="back">Retour</string>
+</resources>

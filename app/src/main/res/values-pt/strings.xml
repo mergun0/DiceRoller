@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Zar At</string>
+    <string name="developer_credit">Desenvolvido por Mergun</string>
+    <string name="app_subtitle">Uma experiência realista de dados 3D</string>
+    <string name="roll_dice">Lançar dados</string>
+    <string name="single_dice">Um dado</string>
+    <string name="double_dice">Dois dados</string>
+    <string name="single_mode_accessibility">Modo de um dado</string>
+    <string name="double_mode_accessibility">Modo de dois dados</string>
+    <string name="result">Resultado</string>
+    <string name="result_placeholder">Resultado: -</string>
+    <string name="result_value">Resultado %1$d</string>
+    <string name="double_result_value">%1$d + %2$d\nTotal %3$d</string>
+    <string name="total">Total</string>
+    <string name="total_placeholder">Total: -</string>
+    <string name="history">Histórico</string>
+    <string name="settings">Definições</string>
+    <string name="recent_rolls">Lançamentos recentes</string>
+    <string name="no_rolls_yet">Ainda não há lançamentos</string>
+    <string name="clear_history">Limpar histórico</string>
+    <string name="clear_history_confirm">Limpar todo o histórico guardado?</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="clear">Limpar</string>
+    <string name="sound">Som</string>
+    <string name="vibration">Vibração</string>
+    <string name="shake_to_roll">Agitar para lançar</string>
+    <string name="dice_theme">Estilo dos dados</string>
+    <string name="app_theme">Tema da aplicação</string>
+    <string name="animation_speed">Velocidade da animação</string>
+    <string name="about_app">Acerca da aplicação</string>
+    <string name="about_message">Zar At é uma aplicação de dados 3D offline. Guarda apenas as definições e os lançamentos recentes neste dispositivo.</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_fast">Rápida</string>
+    <string name="dice_theme_classic">Clássico</string>
+    <string name="dice_theme_night">Noite</string>
+    <string name="dice_theme_red">Vermelho</string>
+    <string name="dice_theme_navy_gold">Azul-marinho e dourado</string>
+    <string name="first_use_hint">Toque em Lançar dados ou ative o gesto nas Definições.</string>
+    <string name="dice_area">Área de dados 3D</string>
+    <string name="roll_accessibility_single">Resultado do dado: %1$d</string>
+    <string name="roll_accessibility_double">Dados %1$d e %2$d, total %3$d</string>
+    <string name="rolling">A lançar…</string>
+    <string name="single_roll_format">Dado: %1$d</string>
+    <string name="double_roll_format">Dados: %1$d + %2$d = %3$d</string>
+    <string name="history_title">Histórico de lançamentos</string>
+    <string name="settings_title">Definições</string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Predefinição do sistema</string>
+    <string name="language_turkish">Türkçe</string><string name="language_english">English</string><string name="language_german">Deutsch</string><string name="language_french">Français</string><string name="language_spanish">Español</string><string name="language_italian">Italiano</string><string name="language_portuguese">Português</string><string name="language_arabic">العربية</string>
+    <string name="back">Voltar</string>
+</resources>

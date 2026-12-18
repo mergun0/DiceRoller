@@ -29,6 +29,8 @@ public final class MainViewModel extends AndroidViewModel {
 
     public LiveData<MainUiState> state() { return state; }
 
+    public void refreshPreferences() { republish(); }
+
     public boolean roll() {
         MainUiState current = state.getValue();
         if (current != null && current.isRolling) return false;

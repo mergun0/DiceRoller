@@ -1,6 +1,9 @@
 package com.merg.diceroller;
 
+import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -16,6 +19,7 @@ import com.merg.diceroller.model.DiceMode;
 import com.merg.diceroller.model.DiceTheme;
 import com.merg.diceroller.renderer.DiceGLSurfaceView;
 import com.merg.diceroller.sensor.ShakeDetector;
+import com.merg.diceroller.sound.SoundEffectPlayer;
 import com.merg.diceroller.viewmodel.MainUiState;
 import com.merg.diceroller.viewmodel.MainViewModel;
 
@@ -28,8 +32,10 @@ public class MainActivity extends AppCompatActivity {
     private TextView doubleModeButton;
     private TextView resultText;
     private View resultCard;
+    private SoundEffectPlayer soundPlayer;
     private DiceMode displayedMode;
     private MainUiState latestState;
+    private boolean resumed;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
@@ -37,10 +43,12 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         viewModel = new ViewModelProvider(this).get(MainViewModel.class);
+        soundPlayer = new SoundEffectPlayer();
         bindViews();
         setupInsets();
         setupRollFlow();
         setupModeControl();
+        setupNavigation();
         setupShake();
         observeState();
     }
@@ -71,11 +79,19 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupRollFlow() {
         rollButton.setOnClickListener(v -> requestRoll());
-        viewModel.rollCommand.observe(this, command ->
-                diceView.roll(command.mode, command.first, command.second, command.speed));
+        viewModel.rollCommand.observe(this, command -> {
+            if (resumed && latestState != null && latestState.soundEnabled) soundPlayer.playRoll();
+            diceView.roll(command.mode, command.first, command.second, command.speed);
+        });
         diceView.setRollFinishedListener((mode, first, second) -> viewModel.finishRoll());
         viewModel.rollSettled.observe(this, roll -> {
             pulseResult();
+            if (resumed && latestState != null && latestState.vibrationEnabled) {
+                int feedback = Build.VERSION.SDK_INT >= 30
+                        ? HapticFeedbackConstants.CONFIRM
+                        : HapticFeedbackConstants.VIRTUAL_KEY;
+                resultCard.performHapticFeedback(feedback);
+            }
             if (roll.mode == DiceMode.DOUBLE) {
                 int total = roll.first + roll.second;
                 rollButton.announceForAccessibility(getString(R.string.roll_accessibility_double, roll.first, roll.second, total));
@@ -88,6 +104,13 @@ public class MainActivity extends AppCompatActivity {
     private void setupModeControl() {
         singleModeButton.setOnClickListener(v -> selectMode(DiceMode.SINGLE));
         doubleModeButton.setOnClickListener(v -> selectMode(DiceMode.DOUBLE));
+    }
+
+    private void setupNavigation() {
+        findViewById(R.id.historyButton).setOnClickListener(v ->
+                startActivity(new Intent(this, HistoryActivity.class)));
+        findViewById(R.id.settingsButton).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
     }
 
     private void setupShake() {
@@ -158,11 +181,15 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        resumed = true;
+        viewModel.refreshPreferences();
         diceView.onResume();
         if (shakeDetector != null) shakeDetector.start(true);
     }
 
     @Override protected void onPause() {
+        resumed = false;
+        soundPlayer.stop();
         diceView.stopRoll();
         viewModel.cancelRoll();
         rollButton.setEnabled(true);
@@ -172,6 +199,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override protected void onDestroy() {
+        soundPlayer.release();
         diceView.releaseGl();
         super.onDestroy();
     }

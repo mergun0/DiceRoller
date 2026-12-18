@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Zar At</string>
+    <string name="developer_credit">طوّره Mergun</string>
+    <string name="app_subtitle">تجربة نرد واقعية ثلاثية الأبعاد</string>
+    <string name="roll_dice">ارمِ النرد</string>
+    <string name="single_dice">نرد واحد</string>
+    <string name="double_dice">نردان</string>
+    <string name="single_mode_accessibility">وضع النرد الواحد</string>
+    <string name="double_mode_accessibility">وضع النردين</string>
+    <string name="result">النتيجة</string>
+    <string name="result_placeholder">النتيجة: -</string>
+    <string name="result_value">النتيجة %1$d</string>
+    <string name="double_result_value">%1$d + %2$d\nالمجموع %3$d</string>
+    <string name="total">المجموع</string>
+    <string name="total_placeholder">المجموع: -</string>
+    <string name="history">السجل</string>
+    <string name="settings">الإعدادات</string>
+    <string name="recent_rolls">الرميات الأخيرة</string>
+    <string name="no_rolls_yet">لا توجد رميات بعد</string>
+    <string name="clear_history">مسح السجل</string>
+    <string name="clear_history_confirm">هل تريد مسح سجل الرميات المحفوظ بالكامل؟</string>
+    <string name="cancel">إلغاء</string>
+    <string name="confirm">تأكيد</string>
+    <string name="clear">مسح</string>
+    <string name="sound">الصوت</string>
+    <string name="vibration">الاهتزاز</string>
+    <string name="shake_to_roll">هز الهاتف للرمي</string>
+    <string name="dice_theme">مظهر النرد</string>
+    <string name="app_theme">مظهر التطبيق</string>
+    <string name="animation_speed">سرعة الحركة</string>
+    <string name="about_app">حول التطبيق</string>
+    <string name="about_message">Zar At تطبيق نرد ثلاثي الأبعاد يعمل دون اتصال. يحفظ الإعدادات والرميات الأخيرة على هذا الجهاز فقط.</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="speed_normal">عادية</string>
+    <string name="speed_fast">سريعة</string>
+    <string name="dice_theme_classic">كلاسيكي</string>
+    <string name="dice_theme_night">ليلي</string>
+    <string name="dice_theme_red">أحمر</string>
+    <string name="dice_theme_navy_gold">كحلي وذهبي</string>
+    <string name="first_use_hint">اضغط على ارمِ النرد أو فعّل الهز من الإعدادات.</string>
+    <string name="dice_area">منطقة النرد ثلاثي الأبعاد</string>
+    <string name="roll_accessibility_single">نتيجة النرد %1$d</string>
+    <string name="roll_accessibility_double">النردان %1$d و%2$d، المجموع %3$d</string>
+    <string name="rolling">جارٍ الرمي…</string>
+    <string name="single_roll_format">النرد: %1$d</string>
+    <string name="double_roll_format">النردان: %1$d + %2$d = %3$d</string>
+    <string name="history_title">سجل الرميات</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="language">اللغة</string>
+    <string name="language_system">إعداد النظام</string>
+    <string name="language_turkish">Türkçe</string><string name="language_english">English</string><string name="language_german">Deutsch</string><string name="language_french">Français</string><string name="language_spanish">Español</string><string name="language_italian">Italiano</string><string name="language_portuguese">Português</string><string name="language_arabic">العربية</string>
+    <string name="back">رجوع</string>
+</resources>

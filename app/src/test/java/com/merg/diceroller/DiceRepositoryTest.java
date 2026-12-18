@@ -12,7 +12,10 @@ public class DiceRepositoryTest {
     @Test public void historyIsLimitedToTwentyRows() {
         List<DiceRoll> rolls = new ArrayList<>();
         for (int i = 0; i < 30; i++) rolls.add(new DiceRoll(DiceMode.SINGLE, 1, 0, i));
-        assertEquals(20, DiceRepository.limitToTwenty(rolls).size());
+        List<DiceRoll> limited = DiceRepository.limitToTwenty(rolls);
+        assertEquals(20, limited.size());
+        assertEquals(0L, limited.get(0).timestamp);
+        assertEquals(19L, limited.get(19).timestamp);
     }
 
     @Test public void doubleDiceTotalIsCalculated() {
