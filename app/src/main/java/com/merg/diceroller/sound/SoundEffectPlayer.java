@@ -8,7 +8,7 @@ import android.os.Looper;
 import com.merg.diceroller.R;
 
 public final class SoundEffectPlayer {
-    public static final long SOUND_DURATION_MS = 697L;
+    private static final long ROLL_START_DELAY_MS = 75L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable playRunnable = this::playLoadedSound;
@@ -31,9 +31,9 @@ public final class SoundEffectPlayer {
         soundId = soundPool.load(context, R.raw.dice_roll, 1);
     }
 
-    public void scheduleRoll(long delayMs) {
+    public void scheduleRoll() {
         stop();
-        handler.postDelayed(playRunnable, Math.max(0L, delayMs));
+        handler.postDelayed(playRunnable, ROLL_START_DELAY_MS);
     }
 
     public void stop() {

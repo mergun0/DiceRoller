@@ -82,9 +82,7 @@ public class MainActivity extends AppCompatActivity {
         rollButton.setOnClickListener(v -> requestRoll());
         viewModel.rollCommand.observe(this, command -> {
             if (resumed && latestState != null && latestState.soundEnabled) {
-                long rollDurationMs = Math.round((command.mode == DiceMode.DOUBLE ? 1120L : 1050L)
-                        * command.speed.durationScale);
-                soundPlayer.scheduleRoll(rollDurationMs - SoundEffectPlayer.SOUND_DURATION_MS);
+                soundPlayer.scheduleRoll();
             }
             diceView.roll(command.mode, command.first, command.second, command.speed);
         });
