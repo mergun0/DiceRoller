@@ -1,9 +1,7 @@
 package com.merg.diceroller;
 
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
-import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -17,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.merg.diceroller.model.DiceMode;
 import com.merg.diceroller.model.DiceTheme;
+import com.merg.diceroller.haptic.DiceHapticFeedback;
 import com.merg.diceroller.renderer.DiceGLSurfaceView;
 import com.merg.diceroller.sensor.ShakeDetector;
 import com.merg.diceroller.sound.SoundEffectPlayer;
@@ -33,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView resultText;
     private View resultCard;
     private SoundEffectPlayer soundPlayer;
+    private DiceHapticFeedback hapticFeedback;
     private DiceMode displayedMode;
     private MainUiState latestState;
     private boolean resumed;
@@ -43,7 +43,8 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         viewModel = new ViewModelProvider(this).get(MainViewModel.class);
-        soundPlayer = new SoundEffectPlayer();
+        soundPlayer = new SoundEffectPlayer(this);
+        hapticFeedback = new DiceHapticFeedback(this);
         bindViews();
         setupInsets();
         setupRollFlow();
@@ -80,17 +81,18 @@ public class MainActivity extends AppCompatActivity {
     private void setupRollFlow() {
         rollButton.setOnClickListener(v -> requestRoll());
         viewModel.rollCommand.observe(this, command -> {
-            if (resumed && latestState != null && latestState.soundEnabled) soundPlayer.playRoll();
+            if (resumed && latestState != null && latestState.soundEnabled) {
+                long rollDurationMs = Math.round((command.mode == DiceMode.DOUBLE ? 1120L : 1050L)
+                        * command.speed.durationScale);
+                soundPlayer.scheduleRoll(rollDurationMs - SoundEffectPlayer.SOUND_DURATION_MS);
+            }
             diceView.roll(command.mode, command.first, command.second, command.speed);
         });
         diceView.setRollFinishedListener((mode, first, second) -> viewModel.finishRoll());
         viewModel.rollSettled.observe(this, roll -> {
             pulseResult();
             if (resumed && latestState != null && latestState.vibrationEnabled) {
-                int feedback = Build.VERSION.SDK_INT >= 30
-                        ? HapticFeedbackConstants.CONFIRM
-                        : HapticFeedbackConstants.VIRTUAL_KEY;
-                resultCard.performHapticFeedback(feedback);
+                hapticFeedback.playSettle();
             }
             if (roll.mode == DiceMode.DOUBLE) {
                 int total = roll.first + roll.second;
@@ -190,6 +192,7 @@ public class MainActivity extends AppCompatActivity {
     @Override protected void onPause() {
         resumed = false;
         soundPlayer.stop();
+        hapticFeedback.cancel();
         diceView.stopRoll();
         viewModel.cancelRoll();
         rollButton.setEnabled(true);
@@ -200,6 +203,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onDestroy() {
         soundPlayer.release();
+        hapticFeedback.cancel();
         diceView.releaseGl();
         super.onDestroy();
     }
