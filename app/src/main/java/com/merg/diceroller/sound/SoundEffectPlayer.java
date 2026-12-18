@@ -9,7 +9,7 @@ import android.os.Looper;
 
 public final class SoundEffectPlayer {
     private static final int SAMPLE_RATE = 22050;
-    private static final int DURATION_MS = 190;
+    private static final int DURATION_MS = 240;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable releaseRunnable = this::releaseCurrent;
     private AudioTrack currentTrack;
@@ -19,17 +19,28 @@ public final class SoundEffectPlayer {
         int samples = SAMPLE_RATE * DURATION_MS / 1000;
         short[] data = new short[samples];
         int noiseState = 0x6D2B79F5;
+        double filteredNoise = 0.0;
         for (int i = 0; i < samples; i++) {
             noiseState ^= noiseState << 13;
             noiseState ^= noiseState >>> 17;
             noiseState ^= noiseState << 5;
             double noise = ((noiseState & 0xffff) / 32768.0) - 1.0;
+            filteredNoise = filteredNoise * 0.72 + noise * 0.28;
             double timeMs = i * 1000.0 / SAMPLE_RATE;
-            double impact = pulse(timeMs, 8.0, 13.0)
-                    + 0.72 * pulse(timeMs, 62.0, 17.0)
-                    + 0.48 * pulse(timeMs, 122.0, 22.0);
-            double body = Math.sin(2.0 * Math.PI * i * 118.0 / SAMPLE_RATE) * 0.18;
-            data[i] = (short) ((noise * 0.72 + body) * impact * 0.22 * Short.MAX_VALUE);
+            double rattle = 0.52 * pulse(timeMs, 5.0, 8.0)
+                    + 0.42 * pulse(timeMs, 34.0, 9.0)
+                    + 0.34 * pulse(timeMs, 67.0, 11.0)
+                    + 0.28 * pulse(timeMs, 101.0, 13.0);
+            double landing = pulse(timeMs, 145.0, 32.0);
+            double highClick = noise - filteredNoise;
+            double body = landing * (
+                    Math.sin(2.0 * Math.PI * i * 132.0 / SAMPLE_RATE) * 0.20
+                            + Math.sin(2.0 * Math.PI * i * 264.0 / SAMPLE_RATE) * 0.07);
+            double sample = filteredNoise * (rattle * 0.28 + landing * 0.16)
+                    + highClick * (rattle * 0.13 + landing * 0.08)
+                    + body;
+            sample = Math.max(-1.0, Math.min(1.0, sample));
+            data[i] = (short) (sample * Short.MAX_VALUE);
         }
         currentTrack = new AudioTrack.Builder()
                 .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())

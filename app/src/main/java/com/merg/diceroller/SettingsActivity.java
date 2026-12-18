@@ -1,11 +1,18 @@
 package com.merg.diceroller;
 
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.CheckedTextView;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
@@ -54,18 +61,44 @@ public final class SettingsActivity extends AppCompatActivity {
     private void showLanguageDialog() {
         CharSequence[] names = languageNames();
         int selected = selectedLanguageIndex();
-        new MaterialAlertDialogBuilder(this)
+        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<CharSequence>(
+                this, android.R.layout.select_dialog_singlechoice, names) {
+            @Override public View getView(int position, View convertView, ViewGroup parent) {
+                CheckedTextView row = (CheckedTextView) super.getView(position, convertView, parent);
+                boolean checked = position == selected;
+                row.setChecked(checked);
+                row.setMinHeight(dp(56));
+                row.setTextColor(ContextCompat.getColor(SettingsActivity.this, R.color.dialog_text_primary));
+                row.setTypeface(Typeface.DEFAULT, checked ? Typeface.BOLD : Typeface.NORMAL);
+                row.setBackgroundResource(R.drawable.language_dialog_item_background);
+                row.setCheckMarkTintList(new ColorStateList(
+                        new int[][] { new int[] { android.R.attr.state_checked }, new int[] {} },
+                        new int[] {
+                                ContextCompat.getColor(SettingsActivity.this, R.color.dialog_action),
+                                ContextCompat.getColor(SettingsActivity.this, R.color.dialog_radio_unselected)
+                        }));
+                return row;
+            }
+        };
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.language)
-                .setSingleChoiceItems(names, selected, (dialog, which) -> {
+                .setSingleChoiceItems(adapter, selected, (choiceDialog, which) -> {
                     String tag = LocaleSupport.tagAt(which);
                     LocaleListCompat locales = tag.isEmpty()
                             ? LocaleListCompat.getEmptyLocaleList()
                             : LocaleListCompat.forLanguageTags(tag);
                     AppCompatDelegate.setApplicationLocales(locales);
-                    dialog.dismiss();
+                    choiceDialog.dismiss();
                 })
                 .setNegativeButton(R.string.cancel, null)
-                .show();
+                .create();
+        dialog.setOnShowListener(ignored -> {
+            dialog.getListView().setDividerHeight(0);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                    .setTextColor(ContextCompat.getColor(this, R.color.dialog_action));
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTypeface(Typeface.DEFAULT_BOLD);
+        });
+        dialog.show();
     }
 
     private void updateLanguageValue() {
@@ -99,5 +132,9 @@ public final class SettingsActivity extends AppCompatActivity {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.clear, (dialog, which) -> repository.clearHistory())
                 .show();
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }

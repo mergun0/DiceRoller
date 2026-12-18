@@ -16,4 +16,9 @@
     <color name="roll_button_disabled">#CCD3E2</color>
     <color name="mode_control_surface">#DDE4F2</color>
     <color name="splash_background">#F5F7FB</color>
+    <color name="dialog_surface">#FFFFFF</color>
+    <color name="dialog_selected_surface">#E7ECFA</color>
+    <color name="dialog_text_primary">#172033</color>
+    <color name="dialog_radio_unselected">#66718A</color>
+    <color name="dialog_action">#2A3F74</color>
 </resources>
