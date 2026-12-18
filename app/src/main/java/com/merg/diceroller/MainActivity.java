@@ -7,7 +7,6 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -22,7 +21,7 @@ import com.merg.diceroller.sound.SoundEffectPlayer;
 import com.merg.diceroller.viewmodel.MainUiState;
 import com.merg.diceroller.viewmodel.MainViewModel;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends LocalizedActivity {
     private MainViewModel viewModel;
     private ShakeDetector shakeDetector;
     private DiceGLSurfaceView diceView;

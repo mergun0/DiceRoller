@@ -24,4 +24,13 @@ public final class LocaleSupport {
         int index = selectionIndex(languageTag);
         return index == 0 ? "en" : LANGUAGE_TAGS[index];
     }
+
+    public static boolean isSupported(String languageTag) {
+        if (languageTag == null || languageTag.isEmpty()) return false;
+        String language = Locale.forLanguageTag(languageTag).getLanguage();
+        for (int i = 1; i < LANGUAGE_TAGS.length; i++) {
+            if (LANGUAGE_TAGS[i].equals(language)) return true;
+        }
+        return false;
+    }
 }

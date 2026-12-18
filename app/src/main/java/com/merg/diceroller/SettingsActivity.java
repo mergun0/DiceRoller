@@ -10,7 +10,6 @@ import android.widget.CheckedTextView;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -22,7 +21,7 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 import com.merg.diceroller.locale.LocaleSupport;
 import com.merg.diceroller.repository.DiceRepository;
 
-public final class SettingsActivity extends AppCompatActivity {
+public final class SettingsActivity extends LocalizedActivity {
     private DiceRepository repository;
     private TextView languageValue;
 
@@ -89,6 +88,7 @@ public final class SettingsActivity extends AppCompatActivity {
                             : LocaleListCompat.forLanguageTags(tag);
                     AppCompatDelegate.setApplicationLocales(locales);
                     choiceDialog.dismiss();
+                    getWindow().getDecorView().post(this::refreshLocaleIfNeeded);
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .create();

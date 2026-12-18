@@ -6,11 +6,10 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.splashscreen.SplashScreen;
 
-public final class LaunchActivity extends AppCompatActivity {
+public final class LaunchActivity extends LocalizedActivity {
     private static final long INTRO_MS = 850L;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable openMain = () -> {

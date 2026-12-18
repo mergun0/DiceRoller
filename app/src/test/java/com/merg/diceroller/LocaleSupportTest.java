@@ -3,6 +3,8 @@ package com.merg.diceroller;
 import com.merg.diceroller.locale.LocaleSupport;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class LocaleSupportTest {
     @Test public void supportedDeviceLanguageIsPreserved() {
@@ -19,5 +21,11 @@ public class LocaleSupportTest {
     @Test public void emptyApplicationLocaleMeansSystemDefault() {
         assertEquals(0, LocaleSupport.selectionIndex(""));
         assertEquals("", LocaleSupport.tagAt(0));
+    }
+
+    @Test public void supportedLanguageDetectionRejectsFallbackOnlyLanguages() {
+        assertTrue(LocaleSupport.isSupported("fr-CA"));
+        assertFalse(LocaleSupport.isSupported("ja-JP"));
+        assertFalse(LocaleSupport.isSupported(""));
     }
 }

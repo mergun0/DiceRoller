@@ -7,7 +7,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -19,7 +18,7 @@ import com.merg.diceroller.repository.DiceRepository;
 import java.util.Date;
 import java.util.List;
 
-public final class HistoryActivity extends AppCompatActivity {
+public final class HistoryActivity extends LocalizedActivity {
     private DiceRepository repository;
     private LinearLayout historyList;
     private ScrollView historyScroll;
